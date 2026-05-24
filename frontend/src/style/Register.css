@@ -1,0 +1,197 @@
+/* Register.css - Modern Advanced UI */
+
+* {
+  box-sizing: border-box;
+}
+
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #1a1a2e, #16213e, #0f3460);
+  font-family: "Poppins", system-ui, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* floating glow background */
+.register-container::before,
+.register-container::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: #6c63ff;
+  filter: blur(120px);
+  opacity: 0.4;
+  border-radius: 50%;
+  animation: float 8s infinite ease-in-out;
+}
+
+.register-container::after {
+  background: #00d4ff;
+  bottom: 10%;
+  right: 15%;
+  animation-delay: 2s;
+}
+
+.register-container::before {
+  top: 10%;
+  left: 15%;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.1); }
+}
+
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 30px;
+  border-radius: 16px;
+
+  /* glass effect */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+  color: #fff;
+  text-align: center;
+
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.register-card h1 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+
+  background: linear-gradient(90deg, #00d4ff, #6c63ff);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.register-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.register-card input {
+  padding: 12px 14px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+
+  color: #fff;
+  font-size: 14px;
+
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.register-card input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.register-card input:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+  transform: scale(1.02);
+}
+
+.register-card button {
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #00d4ff, #6c63ff);
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* button shine effect */
+.register-card button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: skewX(-20deg);
+  transition: 0.5s;
+}
+
+.register-card button:hover::before {
+  left: 120%;
+}
+
+.register-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+}
+
+.register-card button:active {
+  transform: scale(0.98);
+}
+
+.login-text {
+  margin-top: 18px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.login-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: #00d4ff;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+}
+
+.login-link::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: #00d4ff;
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  transition: 0.3s;
+}
+
+.login-link:hover::after {
+  width: 100%;
+}
